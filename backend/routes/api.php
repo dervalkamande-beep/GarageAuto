@@ -25,6 +25,9 @@ Route::post('/vehicules', [VehiculeController::class, 'store']);
 Route::get('/vehicules/{id}', [VehiculeController::class, 'show']);
 Route::put('/vehicules/{id}', [VehiculeController::class, 'update']);
 Route::delete('/vehicules/{id}', [VehiculeController::class, 'destroy']);
+
+Route::get('/auth/profil', [AuthController::class, 'profil']);
+Route::put('/auth/profil', [AuthController::class, 'ModifierProfil']);
 Route::post('/auth/deconnexion', [AuthController::class, 'deconnexion']);
 
   #---  Route reserver au gerant ---#
@@ -36,6 +39,9 @@ Route::post('/auth/deconnexion', [AuthController::class, 'deconnexion']);
         Route::get('/utilisateurs/{id}', [UtilisateurController::class, 'show']);
         Route::put('/utilisateurs/{id}', [UtilisateurController::class, 'update']);
         Route::delete('/utilisateurs/{id}', [UtilisateurController::class, 'destroy']);
+
+        Route::patch('/utilisateurs/{id}/role', [UtilisateurController::class, 'changerRole']);
+        Route::patch('/utilisateurs/{id}/statut', [UtilisateurController::class, 'changerStatut']);
     });
 });
 
