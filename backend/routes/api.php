@@ -3,6 +3,9 @@
 use App\Http\Controllers\UtilisateurController;
 use App\Http\Controllers\VehiculeController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategorieVehiculeController;
+use App\Http\Controllers\GestionVehiculeController;
+use App\Models\CategorieVehicule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +17,7 @@ Route::get('/user', function (Request $request) {
 #--- Route du module authentification---#
 Route::post('/auth/inscription', [AuthController::class, 'inscription']);
 Route::post('/auth/connexion', [AuthController::class, 'connexion']);
+Route::get('/categories_vehicules', [CategorieVehiculeController::class, 'index']);
 
 
 #--- route reserver a tout utilisateru connecte ---#
@@ -31,7 +35,7 @@ Route::put('/auth/profil', [AuthController::class, 'ModifierProfil']);
 Route::post('/auth/deconnexion', [AuthController::class, 'deconnexion']);
 
   #---  Route reserver au gerant ---#
-    Route::middleware('role:gerant')->group(function ()
+Route::middleware('role:gerant')->group(function ()
     {
         #--- route utlisateurs ---#
         Route::get('/utilisateurs', [UtilisateurController::class, 'index']);
@@ -43,6 +47,12 @@ Route::post('/auth/deconnexion', [AuthController::class, 'deconnexion']);
         Route::patch('/utilisateurs/{id}/role', [UtilisateurController::class, 'changerRole']);
         Route::patch('/utilisateurs/{id}/statut', [UtilisateurController::class, 'changerStatut']);
     });
+Route::middleware('role:gerant,receptionnaire')->group(function () 
+    {
+
+        Route::get('/gestion/vehicules', [GestionVehiculeController::class, 'index']);
+    });
+
 });
 
 

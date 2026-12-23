@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreVehiculeRequest;
 use App\Models\Vehicule;
-use DOMNamedNodeMap;
+ 
 use Illuminate\Http\Request;
 
 class VehiculeController extends Controller
@@ -11,19 +12,21 @@ class VehiculeController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $donnees = Vehicule::all();
-        return response()->json($donnees, 200);
+        $id = $request->user()->id_utilisateur;
+        $vehicule = Vehicule::where('id_utilisateur', $id)->where('statut', 'actif')->get();
+        
+        return response()->json($vehicule, 200);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreVehiculeRequest $request)
     {
         $donnees =$request->validate([
-            'marque' => 'required|string|max:30',
+            'marque' => 'string|max:30',
             'modele' => 'required|string|max:30',
             'immatriculation' => 'required|string|max:50|unique:vehicules,immatriculation',
             'kilometrage' => 'required|integer',
