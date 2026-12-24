@@ -51,6 +51,7 @@ Route::middleware('role:gerant,receptionnaire')->group(function ()
     {
 
         Route::get('/gestion/vehicules', [GestionVehiculeController::class, 'index']);
+        Route::post('/gestion/vehicules', [GestionVehiculeController::class, 'store']);
     });
 
 });

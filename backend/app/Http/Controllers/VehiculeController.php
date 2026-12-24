@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ModifierVehiculeRequest;
+use Illuminate\Support\Facades\Gate;
 use App\Http\Requests\StoreVehiculeRequest;
 use App\Models\Vehicule;
- 
 use Illuminate\Http\Request;
 
 class VehiculeController extends Controller
@@ -32,14 +33,14 @@ class VehiculeController extends Controller
             'kilometrage' => 'required|integer',
             'carburant' => 'in:essence,diesel,hybride,electrique,autre',
             'annee_mise_circulation' => 'nullable|integer',
-            'id_categorie' => 'nullable|exists:caategories_vehicules,id_categorie'
+            'id_categorie' => 'nullable|exists:categories_vehicules,id_categorie'
         ]);
             $request->user()->id_utilisateur;
             $donnees['id_utilisateur'] = $request->user()->id_utilisateur;
         $vehicule = Vehicule::create($donnees);
 
         return response()->json([
-            'message' => 'Vehicule enregistré avec succes',
+            'message' => 'Vehicule enregistré avec succès',
             'vehicule' => $vehicule,
         ], 201);
     }
@@ -49,10 +50,14 @@ class VehiculeController extends Controller
      */
     public function show(string $id)
     {
-        $donnees = Vehicule::find($id);
-        if($donnees)
+        $vehicule = Vehicule::find($id);
+        if($vehicule)
             {
-                return response()->json($donnees, 200);
+                Gate::authorize('view', $vehicule);
+                return response()->json([
+                    'message' => 'vehicule recuperé avec succès',
+                    'vehicule' => $vehicule
+                ], 200);
             }
             else
                 {
@@ -65,27 +70,31 @@ class VehiculeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(ModifierVehiculeRequest $request, string $id)
     {
         $donnees = Vehicule::find($id);
-        if($donnees)
+        if(!$donnees)
             {
-                $reponse = $donnees->update($request->all());
-                if($reponse)
-                    {
-                        return response()->json([
-                            'message' => 'Vehicule modifié avec sucess',
-                        ]);
-                    } else {
-                        return response()->json([
-                            'message' => 'Echec de la modifiaction',
-                        ]);
-                    }
-            } else {
                 return response()->json([
                     'message' => 'Vehicule introuvable',
-                ]);
+                ], 404);
+               
+            } else {
+                Gate::authorize('update', $donnees);
+                if($request->kilometrage < $donnees->kilometrage)
+                    {
+                        return response()->json([
+                            'message' => 'Le kilometrage ne peut pas diminuer'
+                        ], 422);
+                    }
+                 $vehicule = $donnees->update($request->validated());
+                
+                 return response()->json([
+                    'message' => 'Vehicule modifié avec succès',
+                    'vehicule' => $vehicule
+                 ], 200);
             }
+            
     }
 
     /**
@@ -94,25 +103,27 @@ class VehiculeController extends Controller
     public function destroy(string $id)
     {
         $donnees = Vehicule::find($id);
-        if($donnees)
+        if(!$donnees)
             {
-                $reponse = $donnees->delete();
-                if($reponse)
-                    {
-                        return response()->json([
-                            'message' => 'Vehicule supprimé avec sucess',
-                        ]);
-                    }
-                    else{
-                        return response()->json([
-                            'message' => 'Echec de la suppression du vehicule',
-                        ]);
-                    }
-            }
-            else{
                 return response()->json([
                     'message' => 'Vehicule introuvable',
-                ]);
+                ], 404);
+            }
+            else{
+                 Gate::authorize('delete', $donnees);
+
+                 if($donnees->statut === 'archive')
+                    {
+                        return response()->json([
+                            'message' => 'Vehicule deja archivé'
+                        ], 422);
+                    }
+
+                $donnees->update(['statut' => 'archive']);
+                return response()->json([
+                    'message' => 'Vehicule archivé avec succès',
+                    'vehicule' => $donnees 
+                ], 200);
             }
     }
 }

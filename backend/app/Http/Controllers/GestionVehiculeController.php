@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreGestionVehiculeRequest;
+use App\Models\Utilisateur;
 use App\Models\Vehicule;
 use Illuminate\Http\Request;
 
@@ -42,9 +44,36 @@ class GestionVehiculeController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreGestionVehiculeRequest $request)
     {
-        //
+        $user = Utilisateur::find($request->id_utilisateur);
+        if(!$user)
+            {
+                return response()->json([
+                    'message' => 'Client introuvable'
+                ], 404);
+            }
+            else
+                {
+                    if($user->role === 'client')
+                        {
+                            $vehicule = Vehicule::create(array_merge($request->validated(), [
+                                'statut' => 'actif',
+                                'enregistrer_par' => $request->user()->id_utilisateur,
+                            ]));
+                            return response()->json([
+                                'message' => 'Vehicule enregistré avec succès',
+                                'vehicule' => $vehicule
+                            ], 201);
+                             
+                        }
+                        else
+                            {
+                                return response()->json([
+                                    'message' => 'Cet utilisateur n\'est pas un client'
+                                ], 422);
+                            }
+                }
     }
 
     /**

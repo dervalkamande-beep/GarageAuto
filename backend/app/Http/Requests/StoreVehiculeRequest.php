@@ -29,7 +29,7 @@ class StoreVehiculeRequest extends FormRequest
             'immatriculation' => ['required', 'string', 'max:100', 'unique:vehicules,immatriculation'],
             'kilometrage' => ['required', 'integer', 'min:0'],
             'carburant' => ['sometimes', 'in:essence,diesel,hybride,electrique,autre'],
-            'anne_mise_circulation' => ['sometimes', 'nullable' ,'integer'],
+            'annee_mise_circulation' => ['sometimes', 'nullable' ,'integer'],
             'id_categorie' => ['nullable', 'integer', 'exists:categories_vehicules,id_categorie']
         ];
     }
@@ -41,7 +41,9 @@ class StoreVehiculeRequest extends FormRequest
             'immatriculation.required' => 'L\'immatriculation est obligatoire',
             'immatriculation.unique' => 'L\'immatriculation deja utilise',
             'kilometrage.min' => 'Le kilometrage ne peut pas etre negatif',
-            'id_categorie.exists' => 'Cette categorie n\'existe pas'
+            'kilometrage.required' => 'Le kilometrage est obligatoire',
+            'id_categorie.exists' => 'Cette categorie n\'existe pas',
+            'carburant.in' => 'choisissez un parmis les choix disponible'
             
         ];
     }
