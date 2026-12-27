@@ -3,6 +3,7 @@
 use App\Http\Controllers\UtilisateurController;
 use App\Http\Controllers\VehiculeController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ServiceController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -33,3 +34,5 @@ Route::delete('/vehicules/{id}', [VehiculeController::class, 'destroy']);
 #--- Route du module authentification---#
 Route::post('/auth/inscription', [AuthController::class, 'inscription']);
 
+
+Route::get('/services', [ServiceController::class, 'index']);

@@ -14,8 +14,8 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->increments('id_service');
-            $table->string('nom_service', 100);
-            $table->string('description', 240);
+            $table->string('nom_service', 100)->unique();
+            $table->string('description', 255)->nullable();
             $table->unsignedInteger('prix_indicatif');
             $table->unsignedInteger('duree_estimee_min');
             $table->boolean('actif')->default('true');

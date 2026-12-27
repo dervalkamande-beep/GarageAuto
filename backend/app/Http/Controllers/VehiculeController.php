@@ -72,7 +72,7 @@ class VehiculeController extends Controller
                     {
                         return response()->json([
                             'message' => 'Vehicule modifié avec sucess',
-                        ]);
+                        ], 200);
                     } else {
                         return response()->json([
                             'message' => 'Echec de la modifiaction',
@@ -81,7 +81,7 @@ class VehiculeController extends Controller
             } else {
                 return response()->json([
                     'message' => 'Vehicule introuvable',
-                ]);
+                ], 404);
             }
     }
 
