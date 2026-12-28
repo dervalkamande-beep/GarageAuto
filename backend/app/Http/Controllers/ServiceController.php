@@ -12,8 +12,8 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        $service = Service::where('actif', true)->select('id_service', 'nom_service', 'description', 'prix_indicatif', 'duree_estimee_min')->get();
-        return response()->json($service, 200);
+        $services = Service::where('actif', true)->select('id_service', 'nom_service', 'description', 'prix_indicatif', 'duree_estimee_min')->get();
+        return response()->json($services, 200);
     }
 
     /**

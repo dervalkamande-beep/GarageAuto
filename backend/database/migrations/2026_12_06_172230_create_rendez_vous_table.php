@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('rendez_vous', function (Blueprint $table) {
             $table->increments('id_rendez_vous');
-            $table->text('description_probleme');
+            $table->string('description_probleme', 255);
             $table->dateTime('date_souhaitee');
             $table->dateTime('date_confirme')->nullable();
             $table->dateTime('date_proposee')->nullable();

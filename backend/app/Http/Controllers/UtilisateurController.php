@@ -126,4 +126,54 @@ class UtilisateurController extends Controller
                 ], 404);
             }
     }
+    /**
+     * fonction pour changer le role d un utilisateur
+     */
+    public function changerRole(Request $request, int $id)
+    {
+            // verifier que l'utilisateur connecté est bien le gerant
+            abort_unless($request->user()->role === 'gerant', 403);
+
+            // Valider le nouveau role
+            $donnees = $request->validate([
+                'role' => 'required|in:client,mecanicien,receptionnaire,gerant',
+            ]);
+
+            // rechercher l utilisateur concerner
+            $utilisateur = Utilisateur::findOrFail($id);
+
+            //modifier son role
+            $utilisateur->role = $donnees['role'];
+            $utilisateur->save();
+
+            return response()->json([
+                'message' => 'Role modifié avec succes',
+                'utilisateur' => $utilisateur
+            ], 200);
+    }
+    /**
+     * fonction pour changer de statut
+     */
+    public function changerStatut(Request $request, int $id)
+    {
+        abort_unless($request->user()->role === 'gerant', 403);
+
+        $donnees = $request->validate([
+            'statut' => 'required|in:actif,inactif',
+        ]);
+
+        $utilisateur = Utilisateur::findOrFail($id);
+
+        $utilisateur->statut = $donnees['statut'];
+        $utilisateur->save();
+
+        if($utilisateur->statut === 'inactif')
+            {
+                $utilisateur->tokens()->delete();
+            }
+            return response()->json([
+                'message' => 'Statut modifié qvec succes',
+                'utilisateur' => $utilisateur
+            ], 200);
+    }
 }

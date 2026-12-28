@@ -58,21 +58,11 @@ class GestionServiceController extends Controller
             }
             else
                 {
-                    $reponse = $service->update($request->validated());
-                    if(!$reponse)
-                        {
-                            return response()->json([
-                                'message' => 'Echec de la modification!',
-                            ]);
-                        }
-                        else
-                        {
-                            return response()->json([
-                                'message' => 'Modification effectué avec succes',
-                                'service' => $reponse
-                            ], 201);
-                        }            
-
+                    $service->update($request->validated());
+                    return response()->json([
+                        'message' => 'Service modifié avec succès',
+                        'service' => $service
+                    ], 200);   
                 }
     }
 

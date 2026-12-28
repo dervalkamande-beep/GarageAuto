@@ -40,7 +40,7 @@ class StoreServiceRequest extends FormRequest
             'prix_indicatif.required' => 'Le prix pour ce service est obligatoire est obligatoire',
             'prix_indicatif.min' => 'Le prix pour ce service doit etre superieur ou egale a 0',
             'prix_indicatif.integer' => 'Le prix pour ce service doit etre donné en entier',
-            'duree_estimee_min.required' => 'La duree estimee pour ce service est obligatoire est obligatoire',
+            'duree_estimee_min.required' => 'La duree estimee pour ce service est obligatoire',
             'duree_estimee_min.integer' => 'La duree estimee pour ce service doit etre en eniter (minutes)',
             'actif.required' => 'Le statut de ce service est obligatoire est obligatoire',
         ];
