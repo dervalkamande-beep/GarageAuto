@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AnnulationRendezVousRequest;
 use App\Http\Requests\ReponsePropositionRequest;
 use App\Http\Requests\StoreRendezVousRequest;
 use App\Models\RendezVous;
@@ -103,6 +104,40 @@ class RendezVousController extends Controller
             }
     }
 
+    public function annulation(AnnulationRendezVousRequest $request, string $id)
+    {
+        $rdv = RendezVous::find($id);
+        if(!$rdv)
+            {
+                return response()->json([
+                    'message' => 'Rendez-vous introuvable'
+                ], 404);
+            }
+        if($rdv->id_utilisateur !== $request->user()->id_utilisateur)
+            {
+                return response()->json([
+                    'message' => 'Acces interdit'
+                ], 403);
+            }
+        if(in_array($rdv->statut, ['en attente', 'confirme', 'propose']))
+            {
+                $rdv->update([
+                    'statut' => 'annule',
+                    'motif_decision' => $request->motif_decision
+                    ]);
+
+                return response()->json([
+                    'message' => 'Rendez-vous annulé avec succès',
+                    'rendez_vous' => $rdv
+                ], 200);
+            }
+        else
+        {
+            return response()->json([
+                'message' => 'Ce rendez-vous ne peut etre annulé'
+            ], 422);
+        }
+    }
 
 
     /**
@@ -129,3 +164,4 @@ class RendezVousController extends Controller
         //
     }
 }
+

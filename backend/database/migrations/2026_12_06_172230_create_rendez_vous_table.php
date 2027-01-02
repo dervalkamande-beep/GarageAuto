@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('rendez_vous', function (Blueprint $table) {
             $table->increments('id_rendez_vous');
-            $table->string('description_probleme', 255);
+            $table->string('description_probleme', 255)->nullable();
             $table->dateTime('date_souhaitee');
             $table->dateTime('date_confirme')->nullable();
             $table->dateTime('date_proposee')->nullable();
             $table->unsignedInteger('duree_estimee')->nullable();
-            $table->string('motif_decision')->nullable();
+            $table->string('motif_decision', 200)->nullable();
             $table->dateTime('decide_le')->nullable();
             $table->enum('statut', ['en attente', 'confirme', 'propose', 'refuse', 'annule', 'absent', 'honore'])->default('en attente');
             $table->unsignedInteger('id_vehicule');

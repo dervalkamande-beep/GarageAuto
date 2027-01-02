@@ -15,7 +15,7 @@ return new class extends Migration
             $table->increments('id_parametre');
             $table->string('cle', 100);
             $table->string('valeur_reglage', 100);
-            $table->string('description', 100)->nullable();
+            $table->string('description', 255)->nullable();
             $table->timestamps();
         });
     }

@@ -6,6 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ServiceController;
 
 use App\Http\Controllers\CategorieVehiculeController;
+use App\Http\Controllers\GestionFermetureController;
+use App\Http\Controllers\GestionParametreController;
 use App\Http\Controllers\GestionRendezVousController;
 use App\Http\Controllers\GestionServiceController;
 use App\Http\Controllers\GestionVehiculeController;
@@ -47,11 +49,14 @@ Route::get('/auth/profil', [AuthController::class, 'profil']);
 Route::put('/auth/profil', [AuthController::class, 'ModifierProfil']);
 Route::post('/auth/deconnexion', [AuthController::class, 'deconnexion']);
 
+
+#--- route propre au client ---#
 Route::middleware('role:client')->group( function ()
 {
     Route::post('/rendez_vous', [RendezVousController::class, 'store']);
     Route::get('/rendez_vous', [RendezVousController::class, 'index']);
     Route::patch('/rendez_vous/{id}/reponse_proposition', [RendezVousController::class, 'reponseProposition']);
+    Route::patch('/rendez_vous/{id}/annulation', [RendezVousController::class, 'annulation']);
 });
 
   #---  Route reserver au gerant ---#
@@ -67,8 +72,21 @@ Route::middleware('role:gerant')->group(function ()
         Route::patch('/utilisateurs/{id}/role', [UtilisateurController::class, 'changerRole']);
         Route::patch('/utilisateurs/{id}/statut', [UtilisateurController::class, 'changerStatut']);
 
+        #--- Routes des services dispo ---#
+
         Route::post('/gestion/services', [GestionServiceController::class, 'store']);
         Route::put('/gestion/services/{id}', [GestionServiceController::class, 'update']);
+
+        #--- route du parametrage de MECAPILOT ---#
+
+        Route::get('/gestion/parametres', [GestionParametreController::class, 'index']);
+        Route::put('/gestion/parametres/{cle}', [GestionParametreController::class, 'update']);
+
+        #--- Route reglages des fermetures exepptionnelles de MECAPILOT ---#
+
+        Route::get('/gestion/fermetures_exceptionnelles', [GestionFermetureController::class, 'index']);
+        Route::post('/gestion/fermetures_exceptionnelles', [GestionFermetureController::class, 'store']);
+        Route::delete('/gestion/fermetures_exceptionnelles/{id}', [GestionFermetureController::class, 'destroy']);
     });
     Route::middleware('role:gerant,receptionnaire')->group(function () 
         {

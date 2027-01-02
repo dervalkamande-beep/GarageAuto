@@ -22,6 +22,7 @@ class GestionRendezVousController extends Controller
             {
                 $rdv->whereDate('date_souhaitee', $request->date_souhaitee);
             }
+
         $resultats = $rdv->orderBy('date_souhaitee', 'asc')->get();
 
         return response()->json($resultats, 200);
@@ -50,7 +51,7 @@ class GestionRendezVousController extends Controller
         {
             $rdv->update([
                 'statut' => 'propose',
-                'date_poposee' => $request->date_proposee,
+                'date_proposee' => $request->date_proposee,
                 ]);
         }
         else
